@@ -19,5 +19,5 @@ Use these terms consistently across all phases and output.
 | **lesson** | A lesson candidate the user confirmed, one line in `aidlc/lessons.md` at the `aidlc/` root, because lessons span sprints. A rule found only in a closed sprint's files is history, not a lesson | "Read `aidlc/lessons.md` before planning" |
 | **open sprint** | A sprint folder whose `status.md` has no date in the `Closed` row | "Read the open sprint's unit files" |
 | **review mark** | `(accepted YYYY-MM-DD)`, `(edited YYYY-MM-DD)` or `(rejected YYYY-MM-DD)` after a lesson candidate the user reviewed | "This candidate has no review mark" |
-| **autonomous run** | A session whose hand-over says no person will answer, such as a build run by a conductor or a software factory. Any other session has a person present, even when it runs non-interactively | "In an autonomous run, record candidates only" |
+| **autonomous run** | A session whose hand-over says no person will answer, such as a build run by a conductor or a software factory. Any other session has a person present, even when it runs non-interactively or the person chose Autonomous Mode during planning | "In an autonomous run, record candidates only" |
 | **AIDLC Sprint Planning** | The tool/product name | Title and headings only |

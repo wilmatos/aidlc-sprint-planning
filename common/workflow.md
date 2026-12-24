@@ -101,7 +101,10 @@ QUESTIONING, the classifier may switch to Spec mode and interrupt the session.
 
 4. **Wait for confirmation at decision points.** Always present your plan and wait
    for explicit user confirmation before proceeding through a phase transition,
-   generating files, or making structural decisions.
+   generating files, or making structural decisions. A session that runs
+   non-interactively still has a person who reads your reply and answers in the
+   next turn, unless its hand-over says it is an autonomous run, so ask and end
+   your turn as usual.
 
 5. **One question per turn.** During QUESTIONING, ask exactly one question, then
    wait. Always wait for the answer before generating the next question.
@@ -531,7 +534,8 @@ reaches COMPLETE. When the user says the sprint is finished or asks to close it:
 3. After the user confirms, write today's date (YYYY-MM-DD) to the `Closed` row of its
    `status.md` (add a `| Closed | |` row under Last Updated if it has none) and update
    Last Updated.
-4. Tell the user the sprint is closed, so the resume protocol no longer offers it.
+4. Commit the close as the end of When a Sprint Is Done describes, then tell the
+   user the sprint is closed, so the resume protocol no longer offers it.
 
 ---
 
