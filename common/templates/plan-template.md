@@ -22,8 +22,8 @@ mob elaboration session.}
 
 ### Unit {N}: {Name}
 
-**File:** `aidlc/units/NN-{name}.md`
-**Branch:** `feature/NN-{name}`
+**File:** `aidlc/sprints/{sprint}/units/NN-{name}.md`
+**Branch:** `feature/{sprint}-NN-{name}`
 **Description:** {one sentence}
 **Key deliverables:**
 
@@ -79,7 +79,7 @@ Stream A ({team})           Stream B ({team})
 
 | Unit | Suggested Branch |
 |------|-----------------|
-| {N} — {name} | `feature/NN-{name}` |
+| {N} — {name} | `feature/{sprint}-NN-{name}` |
 
 ### Merge Sequence
 
@@ -120,6 +120,6 @@ Applies to every unit before it can be merged to main:
 - [ ] No regressions in dependent units
 - [ ] Branch rebased on latest main before merge
 - [ ] Demo checkpoint verified
-- [ ] `aidlc/status.md` updated to reflect unit completion
+- [ ] `aidlc/sprints/{sprint}/status.md` updated to reflect unit completion
 
 {Add unit-specific items here if needed}
