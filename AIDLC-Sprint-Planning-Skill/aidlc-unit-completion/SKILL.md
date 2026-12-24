@@ -6,7 +6,7 @@ description: >
   before merging a unit, when a unit file says "run unit-completion", or when the
   user says a unit is done, a unit's PR is ready or merged, the sprint is done, or
   asks to close the sprint.
-license: MIT
+license: Apache-2.0
 metadata:
   author: wilmatos
   version: "1.0"
