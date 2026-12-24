@@ -8,7 +8,7 @@ into bounded implementation units sized for sprint execution.
 ## When to Activate
 
 Activate when the user wants to plan, decompose, or break down a feature, project,
-or intent — or when they want to resume an existing AIDLC session.
+or intent — or when they want to resume an existing AIDLC session or close a sprint.
 
 ## Phase Transitions
 
@@ -26,8 +26,8 @@ Find the active sprint folder using the resume protocol, then read its
 
 | Marker | Phase | Next Action |
 |--------|-------|-------------|
-| No open sprint | INIT | Create session, parse intent |
-| `## Phase: INIT` | INIT | Present understanding, move to ASSESS |
+| No open sprint | INIT | Parse intent, propose the sprint folder name |
+| `## Phase: INIT` | INIT | Folder created; confirm understanding, move to ASSESS |
 | `## Phase: ASSESS` | ASSESS | Record depth confirmation, ask first question |
 | `## Phase: QUESTIONING (N)` | QUESTIONING | Read last answer, ask next or READY_CHECK |
 | `## Phase: READY_CHECK` | READY_CHECK | If ready → TEAM_TOPOLOGY. If more → QUESTIONING |
@@ -75,8 +75,9 @@ QUESTIONING, the classifier may switch to Spec mode and interrupt the session.
 
 ## Execution Rules
 
-1. **Always read state first.** Check `aidlc/sprints/` for sprint folders. If any
-   exist, follow the resume protocol before doing anything else. Tell every
+1. **Always read state first.** Check `aidlc/sprints/` for sprint folders and
+   `aidlc/` for an `elaboration-log.md` in the older layout. If either exists,
+   follow the resume protocol before doing anything else. Tell every
    subagent the active sprint folder (`aidlc/sprints/{sprint}/`), because their
    instructions give paths with a `{sprint}` placeholder.
 
@@ -153,15 +154,24 @@ Wait for the user's choice before proceeding.
 
 **Entry:** No open sprint exists, or user starts a new session.
 
-**Exit:** User confirms or corrects understanding.
+**Exit:** User confirms or corrects understanding and the sprint folder name.
 
 **Actions:**
 
-1. Parse your intent and write my understanding to the elaboration log
-2. Name the sprint folder: a short kebab-case `{sprint}` drawn from the intent
-   (e.g., `guest-checkout`). Create the session files in it (`aidlc/sprints/{sprint}/elaboration-log.md`,
-   `aidlc/sprints/{sprint}/status.md`, `aidlc/sprints/{sprint}/units/`)
-3. Present my understanding and ask you to confirm before moving on
+1. Parse your intent and draft my understanding
+2. Propose a sprint folder name: a short kebab-case `{sprint}` drawn from the intent
+   (e.g., `guest-checkout`). If `aidlc/sprints/{sprint}/` already exists, it belongs
+   to another session, so say so and propose the next free numeric suffix
+   (`guest-checkout-2`) or invite another name. Check a name the user gives the same way.
+3. Present my understanding and the proposed folder name, and ask you to confirm both
+4. Once you confirm the name, create the session files in it
+   (`aidlc/sprints/{sprint}/elaboration-log.md`, `aidlc/sprints/{sprint}/status.md`,
+   `aidlc/sprints/{sprint}/units/`) and write my understanding to the elaboration log.
+   Creating files only after confirmation keeps a rejected name from leaving a folder behind.
+5. If you correct the name after the files exist, check the new name is free, then rename
+   the whole sprint folder (`git mv` if tracked, otherwise `mv`) and continue in it
+6. Reuse or overwrite an existing sprint folder only when you explicitly ask for it and
+   confirm, because it holds another session's log and units
 
 Use the elaboration-log and status templates when creating session files.
 
@@ -188,7 +198,7 @@ Use the elaboration-log and status templates when creating session files.
 
 **Your intent:** {quoted intent}
 
-**Sprint folder:** `aidlc/sprints/{sprint}/`
+**Proposed sprint folder:** `aidlc/sprints/{sprint}/` {if the first choice was taken: "(`aidlc/sprints/{first-choice}/` already exists)"}
 
 ### My Understanding
 
@@ -199,8 +209,8 @@ Use the elaboration-log and status templates when creating session files.
 {Brief note on ambiguities that will be clarified through questioning}
 
 ---
-> Does this capture what you have in mind, or would you like to correct anything
-> before we assess complexity?
+> Does this capture what you have in mind, and should I create the sprint folder
+> with this name? Correct either one before we assess complexity.
 ```
 
 ---
@@ -490,7 +500,21 @@ All {N} units have been defined and validated. Full execution plan: `aidlc/sprin
 
 1. Update `aidlc/sprints/{sprint}/status.md` — set Current Phase to COMPLETE, Last Updated to now
 2. Present a brief session summary: total questions asked, units generated, specs created
-3. Confirm the session is finished
+3. Confirm the planning session is finished. Leave the `Closed` row empty: the sprint
+   stays open while its units are built, so later sessions can resume it
+
+---
+
+## Closing a Sprint
+
+A sprint is finished when its units are built, which is usually long after planning
+reaches COMPLETE. When the user says the sprint is finished or asks to close it:
+
+1. Name the sprint folder you will close (`aidlc/sprints/{sprint}/`) and ask the user to
+   confirm it. If several sprints are open, list them and ask which one.
+2. After the user confirms, write today's date (YYYY-MM-DD) to the `Closed` row of its
+   `status.md` and update Last Updated.
+3. Tell the user the sprint is closed, so the resume protocol no longer offers it.
 
 ---
 

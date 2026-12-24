@@ -4,14 +4,14 @@
 
 Each mob elaboration session lives in its own sprint folder, `aidlc/sprints/{sprint}/`.
 
-If `aidlc/elaboration-log.md` exists directly under `aidlc/` (session files not yet
-in a sprint folder), first offer to move them into a new sprint folder, then
-continue below.
+If `aidlc/elaboration-log.md` exists directly under `aidlc/`, a session from the
+older single-session layout is waiting. Migrate it first (see Migrating the Old
+Layout below), then continue.
 
 On activation, find the active sprint. A sprint folder is **open** if it has an
 `elaboration-log.md` and its `status.md` has no date in the `Closed` row. COMPLETE
-only means the planning session finished; the `Closed` date is filled in when the
-sprint's work is done.
+only means the planning session finished; the `Closed` date is written when the
+user closes the sprint (see Closing a Sprint in the workflow).
 
 - **No open sprint:** Fresh session. Proceed to INIT.
 - **One open sprint:** That is the active sprint. Read its log and detect the
@@ -21,6 +21,28 @@ sprint's work is done.
 
 If the user names a sprint, use that folder. If the user asks for a new sprint,
 proceed to INIT.
+
+### Migrating the Old Layout
+
+The older layout kept the session files directly under `aidlc/` and named spec
+directories `NN-name` without a sprint prefix. Moving them takes the user's
+confirmation, because the moves rename paths their branches and specs refer to.
+
+1. Propose a sprint folder name drawn from the log's intent, and check it is free as
+   INIT does.
+2. List every planned move:
+   - each of `aidlc/elaboration-log.md`, `aidlc/status.md`, `aidlc/plan.md` and
+     `aidlc/units/` that exists → `aidlc/sprints/{sprint}/`
+   - each `specs/NN-name/` or `.kiro/specs/NN-name/` whose name matches a unit file
+     in `aidlc/units/` → `{sprint}-NN-name/` in the same parent
+3. Present the moves as a `from → to` table with the folder name, and wait for the
+   user to confirm or change them.
+4. Check every destination first. If any exists, stop before moving anything, name
+   it, and ask the user how to proceed, since moving onto it would overwrite files.
+5. Make the moves (`git mv` for tracked paths, otherwise `mv`), show the result,
+   and continue with the migrated sprint.
+
+If the user declines, leave the files where they are and continue.
 
 ### Phase Detection Algorithm
 

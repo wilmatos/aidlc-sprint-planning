@@ -7,7 +7,7 @@ description: >
   DECOMPOSE → VALIDATE → HANDOFF → COMPLETE). Use when starting a new feature,
   project, or system and you want to plan, decompose, elaborate, break down, scope,
   design, or architect it into well-defined implementation units. Supports resuming
-  interrupted sessions.
+  interrupted sessions and closing finished sprints.
 license: MIT
 metadata:
   author: wilmatos
