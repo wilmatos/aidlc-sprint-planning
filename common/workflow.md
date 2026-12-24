@@ -98,10 +98,7 @@ QUESTIONING, the classifier may switch to Spec mode and interrupt the session.
 
 4. **Wait for confirmation at decision points.** Always present your plan and wait
    for explicit user confirmation before proceeding through a phase transition,
-   generating files, or making structural decisions. A session that runs
-   non-interactively still has a person who reads your reply and answers in the
-   next turn, unless its hand-over says it is an autonomous run, so ask and end
-   your turn as usual.
+   generating files, or making structural decisions.
 
 5. **One question per turn.** During QUESTIONING, ask exactly one question, then
    wait. Always wait for the answer before generating the next question.
