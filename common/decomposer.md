@@ -41,12 +41,28 @@ determining unit boundaries, ordering, and naming.
 If no `## Team Topology` section exists in the log, default to Strategy A (read
 `strategy-a-vertical-slices.md`) and note the assumption in the decomposition summary.
 
-Under any strategy, if the topology profile shows parallel work and two units worked
-on simultaneously share a seam (an endpoint, a shared function's signature, a claim a
-token must carry), pin that seam in a contract unit or in an earlier unit both depend
-on, including any obligation that fails silently if dropped, so both units build
-against the same shape. Skip this when the units share nothing or are built one
-after another.
+Under any strategy, when the topology profile shows parallel work and units built at
+the same time share a seam (an endpoint, a shared function's signature, a claim a
+token must carry), define the seam in the earliest unit that owns it and is built
+before every unit that uses it, often the foundation unit. List that unit under each
+of those units' Dependencies. Each unit goes through spec elaboration on its own, so
+without one shared definition each side builds against its own guess, and the
+mismatch shows up late at integration. Write the definition into the owning unit's
+user stories, which spec elaboration turns into requirements and acceptance criteria
+at HANDOFF:
+
+- The interface or data shape.
+- The required semantics, including any obligation that fails silently if dropped.
+  For example, if a token one unit issues must carry the `groups` claim, downstream
+  calls quietly stop enforcing authorization without it, and no unit fails.
+- The failure behavior, as IF ... THEN stories.
+- How to validate it, such as a contract test, where one applies.
+
+Create a separate contract unit only when the selected strategy calls for one
+(Strategy B), the user chose contract-first integration, the seam can be reviewed on
+its own, or it spans streams owned by different teams. Otherwise keep the seam in the
+owning unit, since fewer, larger units are preferred. Skip all of this when the units
+share nothing or are built one after another.
 
 ## Scale Detail by Depth
 
