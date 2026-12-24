@@ -2,7 +2,7 @@
 name: "aidlc-sprint-planning"
 displayName: "AIDLC Sprint Planning"
 description: "Structured sprint planning using the AI-DLC mob elaboration technique. Decomposes intents into implementation units through strategic questioning, producing specs ready for Kiro's Spec-Driven Development."
-keywords: ["plan", "decompose", "elaborate", "break down", "scope", "build", "design", "architect", "specs", "requirements", "feature", "project", "discovery", "units", "implementation", "prd", "aidlc", "mob elaboration", "sprint planning", "think through", "figure out", "roadmap", "breakdown", "map out", "outline", "structure", "strategy", "approach", "proposal", "implement", "create", "develop", "new feature", "new app", "new application", "new service", "new system", "refactor", "migrate", "integrate", "epic", "milestone", "mvp", "where do i start", "how do i approach", "help me think", "not sure how to", "unit done", "unit complete", "sprint done", "unit-completion"]
+keywords: ["plan", "decompose", "elaborate", "break down", "scope", "build", "design", "architect", "specs", "requirements", "feature", "project", "discovery", "units", "implementation", "prd", "aidlc", "mob elaboration", "sprint planning", "close sprint", "think through", "figure out", "roadmap", "breakdown", "map out", "outline", "structure", "strategy", "approach", "proposal", "implement", "create", "develop", "new feature", "new app", "new application", "new service", "new system", "refactor", "migrate", "integrate", "epic", "milestone", "mvp", "where do i start", "how do i approach", "help me think", "not sure how to", "unit done", "unit complete", "unit-completion"]
 author: "Will Matos"
 ---
 
@@ -125,7 +125,8 @@ After writing all unit files, generate `aidlc/sprints/{sprint}/plan.md` with the
 3. **Dependency Graph** — plain-text DAG showing what blocks what
 4. **Execution Order and Assignment** — table with wave, unit, assignee, parallel-with,
    gate before starting
-5. **Branch and Merge Guide** — branch naming, merge sequence with prerequisites and
+5. **Branch and Merge Guide** — branch names `feature/{sprint}-NN-name` (the sprint
+   prefix keeps concurrent sprints from suggesting the same branch), merge sequence with prerequisites and
    who merges, merge conflict hotspots
 6. **Risk and Coordination Notes** — cross-unit risks the team should watch for
 7. **Definition of Done** — checklist that applies to every unit before merge,
@@ -346,11 +347,13 @@ per-phase instructions. The sections below cover Power-specific behaviour only.
 
 ### Session State on Activation
 
-If the user says a unit or the sprint is done, read the unit-completion steering
-file and follow it. Otherwise, check for sprint folders under `aidlc/sprints/` in
-the current workspace. If any exist, read the resume-protocol steering file and
-follow the resume flow before proceeding. Resume an open sprint rather than
-starting a new one, unless the user asks for a new sprint.
+If the user says a unit is done, read the unit-completion steering file and
+follow it. Otherwise, before doing anything else on activation, check for sprint
+folders under `aidlc/sprints/` and for old layout files (`elaboration-log.md`,
+`status.md`, `plan.md` or `units/` directly under `aidlc/`) in the current
+workspace. If either exists, read the resume-protocol steering file and follow
+the resume flow before proceeding. Resume an open sprint rather than starting a
+new one, unless the user asks for a new sprint.
 
 ### Templates
 

@@ -4,14 +4,14 @@
 
 Each mob elaboration session lives in its own sprint folder, `aidlc/sprints/{sprint}/`.
 
-If `aidlc/elaboration-log.md` exists directly under `aidlc/` (session files not yet
-in a sprint folder), first offer to move them into a new sprint folder, then
-continue below.
+If any of `elaboration-log.md`, `status.md`, `plan.md` or `units/` exists directly
+under `aidlc/`, a session in the old layout is waiting. Migrate it first (see
+Migrating the Old Layout below), then continue.
 
 On activation, find the active sprint. A sprint folder is **open** if it has an
 `elaboration-log.md` and its `status.md` has no date in the `Closed` row. COMPLETE
-only means the planning session finished; the `Closed` date is filled in when the
-sprint's work is done.
+only means the mob elaboration session finished; the `Closed` date is written when the
+user closes the sprint (see Closing a Sprint in the workflow).
 
 - **No open sprint:** Fresh session. Proceed to INIT.
 - **One open sprint:** That is the active sprint. Read its log and detect the
@@ -20,7 +20,34 @@ sprint's work is done.
   user which to resume, or whether to start a new sprint.
 
 If the user names a sprint, use that folder. If the user asks for a new sprint,
-proceed to INIT.
+proceed to INIT. If the user asks to close a sprint or says it is finished, follow
+Closing a Sprint in the workflow instead of the resume presentation.
+
+### Migrating the Old Layout
+
+The old layout kept the session files directly under `aidlc/` and named spec
+directories `NN-name` without a sprint prefix. Moving them takes the user's
+confirmation, because branches, spec documents and notes may still refer to the
+old paths.
+
+1. Propose a sprint folder name drawn from the log's intent, and check it is free as
+   INIT does.
+2. List every planned move:
+   - each of `aidlc/elaboration-log.md`, `aidlc/status.md`, `aidlc/plan.md` and
+     `aidlc/units/` that exists → `aidlc/sprints/{sprint}/`
+   - each `specs/NN-name/` or `.kiro/specs/NN-name/` where `NN-name.md` exists in
+     `aidlc/units/` → `{sprint}-NN-name/` in the same parent. List any other
+     `NN-*` directories there and ask whether they belong to this sprint.
+3. Present the moves as a `from → to` table with the folder name, and wait for the
+   user to confirm or change them.
+4. Check every destination first. If any exists, stop before moving anything, name
+   it, and ask the user how to proceed, since moving onto it would overwrite files.
+5. Make the moves (`git mv` for tracked paths, otherwise `mv`), show the result,
+   and continue with the migrated sprint.
+
+If the user declines, leave the files where they are and continue with the sprint
+folders under `aidlc/sprints/`, or INIT if none is open. Tell the user the old
+session can be resumed once it is moved.
 
 ### Phase Detection Algorithm
 
@@ -76,6 +103,8 @@ proceed to INIT.
 > 3. **Restart** from a specific point
 >
 > 4. **Skip to decomposition** (if enough context exists)
+>
+> 5. **Close this sprint** (when its units are built)
 ```
 
 ## Recovery Scenarios

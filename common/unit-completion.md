@@ -73,8 +73,10 @@ whose `status.md` has no date in the `Closed` row; if there are several, ask whi
 2. Present that comparison as the close summary. Propose updating the Units table
    in `aidlc/sprints/{sprint}/status.md` to match, and adding any unit built
    outside the plan to `plan.md`.
-3. Close the sprint by the planning workflow's Closing a Sprint rule, which writes
-   today's date to the `Closed` row of its `status.md`.
+3. Close the sprint. If the planning workflow is loaded, continue with its Closing
+   a Sprint steps. Otherwise write today's date (YYYY-MM-DD) to the `Closed` row of
+   the sprint's `status.md` and update Last Updated; that is the same rule, which
+   the next planning session reads to start a new sprint folder.
 
 Make these changes on the branch the user or the direction names. Otherwise
 propose a sprint-close branch off the default branch and ask before committing or

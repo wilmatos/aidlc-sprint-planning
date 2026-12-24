@@ -33,7 +33,7 @@ For each unit, a concise summary block:
 #### Unit {N}: {Name}
 
 **File:** `aidlc/sprints/{sprint}/units/NN-name.md`
-**Branch:** `feature/NN-name` (suggested)
+**Branch:** `feature/{sprint}-NN-name` (suggested)
 **Description:** {one sentence from the unit's Description field}
 **Key deliverables:** {2-4 bullet points — what is tangibly done when this unit is complete}
 **Dependencies:** {unit numbers and names, or "None — can start immediately"}
@@ -90,11 +90,13 @@ have no mutual dependencies.
 
 #### Branch Naming
 
-Suggest a branch name for each unit:
+Suggest a branch name for each unit, prefixed with the sprint name as spec
+directories are. Unit numbers restart at 01 in every sprint, so the prefix keeps
+concurrent sprints from suggesting the same branch:
 
-- `feature/01-foundation`
-- `feature/02-user-auth`
-- For parallel streams: `feature/03a-backend-core`, `feature/03b-frontend-core`
+- `feature/{sprint}-01-foundation`
+- `feature/{sprint}-02-user-auth`
+- For parallel streams: `feature/{sprint}-03a-backend-core`, `feature/{sprint}-03b-frontend-core`
 
 #### Merge Order
 
