@@ -28,14 +28,18 @@ Whoever directed the unit's work decides what this routine may change. When the
 user asked you to complete the unit, or the unit's hand-over or issue names this
 skill, that covers completing the unit on its own branch: writing its outcome,
 committing that on the unit's branch, and copying the outcome into the unit's PR
-description. A request to finish a unit says nothing about anything else, so for
-any other change (another file or branch, opening a PR, the sprint-close changes)
+description. In the same way, a request to close the sprint covers the close
+itself (see When a Sprint Is Done). Neither request says anything about other
+changes, so for any other change (another file or branch, pushing, opening a PR)
 show the proposed change and ask before making it.
 
-When no person is present to ask, as in a build run by a conductor or a software
-factory, make only the changes that direction covers. Put each change you would
-otherwise propose under **Left open** in the outcome, or in your final report when
-there is no outcome to write it in (a sprint close, or a unit that already merged).
+Treat a session as an autonomous run only when its hand-over says no person will
+answer, as a conductor's or software factory's hand-over does. Any other session
+has a person who reads your reply, even when it runs scripted or non-interactively,
+so ask them. In an autonomous run, make only the changes the direction covers. Put
+each change you would otherwise propose under **Left open** in the outcome, or in
+your final report when there is no outcome to write it in (a sprint close, or a unit
+that already merged).
 
 Follow the repository's contribution workflow (its `CONTRIBUTING.md`, `AGENTS.md`
 and branch rules). Commit to the default branch only when the user says so and the
@@ -160,18 +164,21 @@ whose `status.md` has no date in the `Closed` row; if there are several, ask whi
    into (usually the default branch) and compare it with
    `aidlc/sprints/{sprint}/plan.md`. Note units that shipped, were dropped, were
    added outside the plan, drifted from their definition, or have no outcome.
-2. Present that comparison. Propose updating the Units table in
-   `aidlc/sprints/{sprint}/status.md` to match, and adding any unit built outside
-   the plan to `plan.md`.
-3. If a person is present, offer to review any lesson candidates with no review
-   mark (see Reviewing Lesson Candidates).
+2. Present that comparison. Update the Units table in
+   `aidlc/sprints/{sprint}/status.md` to match, and add any unit built outside the
+   plan to `plan.md`.
+3. If merged unit files have lesson candidates with no review mark, ask the user
+   whether to review them now, as part of the close (see Reviewing Lesson
+   Candidates), so the next sprint starts from confirmed lessons. In an autonomous
+   run, list them in your final report as waiting for review.
 4. Close the sprint by the planning workflow's Closing a Sprint rule: confirm the
-   sprint folder with the user (a hand-over that names the sprint already does), then
-   write today's date (YYYY-MM-DD) to the `Closed` row of its `status.md` (add a
-   `| Closed | |` row under Last Updated if it has none) and update Last Updated.
+   sprint folder with the user (a hand-over that names the sprint already does),
+   then write today's date (YYYY-MM-DD) to the `Closed` row of its `status.md` (add
+   a `| Closed | |` row under Last Updated if it has none) and update Last Updated.
    The next planning session reads that date to start a new sprint folder.
 
-Make these changes on the branch the user or the hand-over names. Otherwise
-propose a sprint-close branch off the default branch and ask before committing or
-opening a PR. Put the comparison in the commit message, and in the PR description
-if there is one.
+A request to close the sprint is direction to commit the close, so commit these
+changes on the branch the user or the hand-over names, or otherwise on a new
+`sprint-close/{sprint}` branch off the default branch. Put the comparison in the
+commit message. The request does not cover pushing the branch or opening a PR, so
+ask before either, and put the comparison in the PR description if you open one.
