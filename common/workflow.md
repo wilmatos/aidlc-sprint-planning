@@ -27,7 +27,7 @@ Find the active sprint folder using the resume protocol, then read its
 | Marker | Phase | Next Action |
 |--------|-------|-------------|
 | No open sprint | INIT | Parse intent, propose the sprint folder name |
-| `## Phase: INIT` | INIT | Folder created; confirm understanding, move to ASSESS |
+| `## Phase: INIT` | INIT | Understanding and folder name confirmed; move to ASSESS |
 | `## Phase: ASSESS` | ASSESS | Record depth confirmation, ask first question |
 | `## Phase: QUESTIONING (N)` | QUESTIONING | Read last answer, ask next or READY_CHECK |
 | `## Phase: READY_CHECK` | READY_CHECK | If ready → TEAM_TOPOLOGY. If more → QUESTIONING |
@@ -76,7 +76,8 @@ QUESTIONING, the classifier may switch to Spec mode and interrupt the session.
 ## Execution Rules
 
 1. **Always read state first.** Check `aidlc/sprints/` for sprint folders and
-   `aidlc/` for an `elaboration-log.md` in the older layout. If either exists,
+   `aidlc/` for old layout files (`elaboration-log.md`, `status.md`, `plan.md` or
+   `units/` directly under it). If either exists,
    follow the resume protocol before doing anything else. Tell every
    subagent the active sprint folder (`aidlc/sprints/{sprint}/`), because their
    instructions give paths with a `{sprint}` placeholder.
@@ -161,17 +162,20 @@ Wait for the user's choice before proceeding.
 1. Parse your intent and draft my understanding
 2. Propose a sprint folder name: a short kebab-case `{sprint}` drawn from the intent
    (e.g., `guest-checkout`). If `aidlc/sprints/{sprint}/` already exists, it belongs
-   to another session, so say so and propose the next free numeric suffix
-   (`guest-checkout-2`) or invite another name. Check a name the user gives the same way.
+   to another mob elaboration session, so say so and propose the next free numeric
+   suffix (`guest-checkout-2`) or invite another name. Check a name the user gives the
+   same way; a free name the user gives counts as confirmed.
 3. Present my understanding and the proposed folder name, and ask you to confirm both
-4. Once you confirm the name, create the session files in it
+4. Once the user confirms the name, create the session files in it
    (`aidlc/sprints/{sprint}/elaboration-log.md`, `aidlc/sprints/{sprint}/status.md`,
    `aidlc/sprints/{sprint}/units/`) and write my understanding to the elaboration log.
    Creating files only after confirmation keeps a rejected name from leaving a folder behind.
-5. If you correct the name after the files exist, check the new name is free, then rename
-   the whole sprint folder (`git mv` if tracked, otherwise `mv`) and continue in it
-6. Reuse or overwrite an existing sprint folder only when you explicitly ask for it and
-   confirm, because it holds another session's log and units
+5. If the user corrects the name during INIT after the files exist, check the new name
+   is free, then rename the whole sprint folder (`git mv` if tracked, otherwise `mv`)
+   and continue in it
+6. Write into an existing sprint folder only when the user asks to reuse it and
+   confirms after you name what it holds, because it holds another mob elaboration
+   session's log and units
 
 Use the elaboration-log and status templates when creating session files.
 
@@ -198,7 +202,9 @@ Use the elaboration-log and status templates when creating session files.
 
 **Your intent:** {quoted intent}
 
-**Proposed sprint folder:** `aidlc/sprints/{sprint}/` {if the first choice was taken: "(`aidlc/sprints/{first-choice}/` already exists)"}
+**Proposed sprint folder:** `aidlc/sprints/{sprint}/`
+
+{Only if the first choice was taken:} `aidlc/sprints/{first-choice}/` already exists.
 
 ### My Understanding
 
@@ -500,7 +506,7 @@ All {N} units have been defined and validated. Full execution plan: `aidlc/sprin
 
 1. Update `aidlc/sprints/{sprint}/status.md` — set Current Phase to COMPLETE, Last Updated to now
 2. Present a brief session summary: total questions asked, units generated, specs created
-3. Confirm the planning session is finished. Leave the `Closed` row empty: the sprint
+3. Confirm the mob elaboration session is finished. Leave the `Closed` row empty: the sprint
    stays open while its units are built, so later sessions can resume it
 
 ---
@@ -513,7 +519,8 @@ reaches COMPLETE. When the user says the sprint is finished or asks to close it:
 1. Name the sprint folder you will close (`aidlc/sprints/{sprint}/`) and ask the user to
    confirm it. If several sprints are open, list them and ask which one.
 2. After the user confirms, write today's date (YYYY-MM-DD) to the `Closed` row of its
-   `status.md` and update Last Updated.
+   `status.md` (add a `| Closed | |` row under Last Updated if it has none) and update
+   Last Updated.
 3. Tell the user the sprint is closed, so the resume protocol no longer offers it.
 
 ---

@@ -124,7 +124,8 @@ After writing all unit files, generate `aidlc/sprints/{sprint}/plan.md` with the
 3. **Dependency Graph** — plain-text DAG showing what blocks what
 4. **Execution Order and Assignment** — table with wave, unit, assignee, parallel-with,
    gate before starting
-5. **Branch and Merge Guide** — branch naming, merge sequence with prerequisites and
+5. **Branch and Merge Guide** — branch names `feature/{sprint}-NN-name` (the sprint
+   prefix keeps concurrent sprints from suggesting the same branch), merge sequence with prerequisites and
    who merges, merge conflict hotspots
 6. **Risk and Coordination Notes** — cross-unit risks the team should watch for
 7. **Definition of Done** — checklist that applies to every unit before merge
@@ -343,8 +344,9 @@ per-phase instructions. The sections below cover Power-specific behaviour only.
 ### Session State on Activation
 
 Before doing anything else on activation, check for sprint folders under
-`aidlc/sprints/` and for an older-layout `aidlc/elaboration-log.md` in the current
-workspace. If either exists, read the resume-protocol
+`aidlc/sprints/` and for old layout files (`elaboration-log.md`, `status.md`,
+`plan.md` or `units/` directly under `aidlc/`) in the current workspace. If either
+exists, read the resume-protocol
 steering file and follow the resume flow before proceeding. Resume an open sprint
 rather than starting a new one, unless the user asks for a new sprint.
 
