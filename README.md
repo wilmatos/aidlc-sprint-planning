@@ -30,13 +30,7 @@ State machine: `INIT → ASSESS → QUESTIONING → READY_CHECK → TEAM_TOPOLOG
 
 ### After planning: unit and sprint completion
 
-Units are usually built in other sessions that never load the planning workflow. Every unit file carries the line "Before merging this unit, run unit-completion.", and the Definition of Done in the sprint's `aidlc/sprints/{sprint}/plan.md` points to it too. That routine records the unit's outcome in its own PR, asks whether to keep the developer's corrections, and any lasting rules they stated for the project or team, as lessons in `aidlc/lessons.md` (at the `aidlc/` root, shared across sprints), and at sprint end opens one sprint-close PR that compares the plan with what shipped, marks the sprint folder closed so the next sprint gets a new folder, and prunes the lessons. The lesson-capture design comes from the learnings ritual in [awslabs/aidlc-workflows](https://github.com/awslabs/aidlc-workflows) ([`core/aidlc-common/protocols/stage-protocol-learnings.md`](https://github.com/awslabs/aidlc-workflows/blob/main/core/aidlc-common/protocols/stage-protocol-learnings.md)): after a correction, ask whether to keep it for the project or the team; keep an explicit "next time, do Y" without asking; write one line per lesson under topic headings; and load the kept lessons before the next piece of work starts. unit-completion adapts that design to work without an engine, and also keeps lasting rules the developer states as instructions.
-
-The first time it writes a lesson, unit-completion adds one line to the project's `AGENTS.md` pointing at `aidlc/lessons.md`, so every later session reads it:
-
-- Kiro (IDE, CLI and Web) and Codex always load `AGENTS.md`.
-- Claude Code reads `CLAUDE.md`, so add a `CLAUDE.md` containing `@AGENTS.md`.
-- Kiro teams that want the lessons always in context can add `#[[file:aidlc/lessons.md]]` to `AGENTS.md`.
+Units are usually built in other sessions that never load the planning workflow. Every unit file carries the line "Before merging this unit, run unit-completion.", and the Definition of Done in the sprint's `aidlc/sprints/{sprint}/plan.md` points to it too. That routine writes an `## Outcome` section (status, what shipped, the PR if any, drift from the unit definition) at the end of the unit file and commits it on the unit's own branch before the merge, so the record merges with the unit, survives a squash and can be read offline. Where the unit has a PR it can edit, it copies the outcome into the PR description. At sprint end it compares `plan.md` with each unit's outcome and closes the sprint folder, so the next sprint gets a new folder. It changes only what whoever directed the unit's work covers, and asks before anything else.
 
 ---
 
@@ -62,7 +56,7 @@ AIDLC-Sprint-Planning-Power/
     ├── resume-protocol.md          # Session state detection and recovery
     ├── spec-handoff.md             # Spec creation from units, per-unit elaboration
     ├── team-topology.md            # Team structure and decomposition strategy
-    ├── unit-completion.md          # Unit and sprint outcomes, lessons in aidlc/lessons.md
+    ├── unit-completion.md          # Unit outcomes, sprint-close summary
     ├── unit-format.md              # EARS notation, unit file template, scaling rules
     ├── validator.md                # Cross-validation checks for unit files
     ├── template-elaboration-log-template.md  # Starting template for aidlc/sprints/{sprint}/elaboration-log.md
@@ -103,7 +97,7 @@ AIDLC-Sprint-Planning-Skill/
 ├── aidlc-unit-completion/
 │   ├── SKILL.md                        # Runs when a unit or sprint is done
 │   └── references/
-│       └── unit-completion.md          # Unit and sprint outcomes, lessons in aidlc/lessons.md
+│       └── unit-completion.md          # Unit outcomes, sprint-close summary
 └── aidlc-sprint-planning/
     ├── SKILL.md                        # Agent instructions and phase reference
     ├── assets/
@@ -119,7 +113,7 @@ AIDLC-Sprint-Planning-Skill/
         ├── resume-protocol.md          # Session state detection and recovery
         ├── spec-handoff.md             # Spec creation from units, per-unit elaboration
         ├── team-topology.md            # Team structure and decomposition strategy
-        ├── unit-completion.md          # Unit and sprint outcomes, lessons in aidlc/lessons.md
+        ├── unit-completion.md          # Unit outcomes, sprint-close summary
         ├── unit-format.md              # EARS notation, unit file template, scaling rules
         └── validator.md                # Cross-validation checks for unit files
 ```
@@ -160,7 +154,7 @@ AIDLC-Sprint-Planning-CLI/
     │   ├── aidlc-spec-handoff.md               # Spec creation and handoff (inclusion: manual)
     │   ├── aidlc-team-topology.md              # Team topology (inclusion: manual)
     │   ├── aidlc-terminal-format.md            # Terminal output formatting (inclusion: manual)
-    │   ├── aidlc-unit-completion.md            # Unit and sprint outcomes, lessons (inclusion: manual)
+    │   ├── aidlc-unit-completion.md            # Unit outcomes, sprint close (inclusion: manual)
     │   ├── aidlc-unit-format.md                # EARS notation and unit template (inclusion: manual)
     │   └── aidlc-validator.md                  # Cross-validation checks (inclusion: manual)
     └── templates/

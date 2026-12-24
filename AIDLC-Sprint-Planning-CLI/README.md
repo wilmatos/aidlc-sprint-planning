@@ -31,7 +31,7 @@ The main steering file (`aidlc-sprint-planning.md`) loads automatically via `inc
 | `aidlc-spec-handoff.md` | manual | Implementation roadmap and handoff |
 | `aidlc-resume-protocol.md` | manual | Session resumption and recovery |
 | `aidlc-requirements-validation.md` | manual | Requirements coverage validation |
-| `aidlc-unit-completion.md` | manual | Unit and sprint outcomes, lessons in `aidlc/lessons.md` |
+| `aidlc-unit-completion.md` | manual | Unit outcomes in the unit file, sprint-close summary |
 
 ### Agents (`.kiro/agents/`)
 

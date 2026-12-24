@@ -129,7 +129,7 @@ After writing all unit files, generate `aidlc/sprints/{sprint}/plan.md` with the
    who merges, merge conflict hotspots
 6. **Risk and Coordination Notes** — cross-unit risks the team should watch for
 7. **Definition of Done** — checklist that applies to every unit before merge,
-   ending with "Outcome recorded in the unit's PR — before merging this unit, run
+   ending with "Outcome recorded in the unit file — before merging this unit, run
    unit-completion"
 ```
 
@@ -337,7 +337,7 @@ the build pipeline (`scripts/copy-common.sh`), so they ship inside the installed
 - **spec-handoff** — Creating specs from units, per-unit elaboration, requirements coverage validation
 - **requirements-validation** — Validates requirements.md coverage against unit definitions
 - **resume-protocol** — Session state detection, resume presentation, recovery scenarios
-- **unit-completion** — Records unit and sprint outcomes and keeps lessons in `aidlc/lessons.md`
+- **unit-completion** — Records each unit's outcome in its unit file and compares the plan with what shipped at sprint close
 
 ## Core Workflow
 
@@ -345,8 +345,6 @@ Read the workflow steering file for execution rules, phase quick reference, and
 per-phase instructions. The sections below cover Power-specific behaviour only.
 
 ### Session State on Activation
-
-Before doing anything else on activation, read `aidlc/lessons.md` if it exists.
 
 If the user says a unit or the sprint is done, read the unit-completion steering
 file and follow it. Otherwise, check for sprint folders under `aidlc/sprints/` in

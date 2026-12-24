@@ -111,15 +111,15 @@ Stream A ({team})           Stream B ({team})
 
 ## Definition of Done
 
-Applies to every unit before it can be merged to main:
+Applies to every unit before it can be merged to the default branch:
 
 - [ ] All user stories from the unit file are implemented
 - [ ] All NFRs from the unit file are met (with evidence)
 - [ ] Unit tests written and passing
 - [ ] Code reviewed by at least one other developer
 - [ ] No regressions in dependent units
-- [ ] Branch rebased on latest main before merge
+- [ ] Branch rebased on the latest default branch before merge
 - [ ] Demo checkpoint verified
-- [ ] Outcome recorded in the unit's PR — before merging this unit, run unit-completion
+- [ ] Outcome recorded in the unit file — before merging this unit, run unit-completion
 
 {Add unit-specific items here if needed}

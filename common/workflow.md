@@ -78,9 +78,8 @@ QUESTIONING, the classifier may switch to Spec mode and interrupt the session.
 
 ## Execution Rules
 
-1. **Always read state first.** Read `aidlc/lessons.md` first if it exists and
-   apply its lessons. Then, unless the user says a unit or the sprint is done (see
-   When to Activate), check `aidlc/sprints/` for sprint folders. If any exist,
+1. **Always read state first.** Unless the user says a unit or the sprint is done
+   (see When to Activate), check `aidlc/sprints/` for sprint folders. If any exist,
    follow the resume protocol before doing anything else. Tell every subagent the
    active sprint folder (`aidlc/sprints/{sprint}/`), because their instructions
    give paths with a `{sprint}` placeholder.

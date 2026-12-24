@@ -171,9 +171,9 @@ A checklist that applies to every unit before it can be merged:
 - [ ] Unit tests written and passing
 - [ ] Code reviewed by at least one other developer
 - [ ] No regressions in dependent units (run integration tests if available)
-- [ ] Branch rebased on latest main before merge
+- [ ] Branch rebased on the latest default branch before merge
 - [ ] Demo checkpoint verified (something runnable/showable)
-- [ ] Outcome recorded in the unit's PR — before merging this unit, run unit-completion
+- [ ] Outcome recorded in the unit file — before merging this unit, run unit-completion
 ```
 
 Add unit-specific additions where relevant (e.g., "contract validated against

@@ -94,9 +94,8 @@ proceed to INIT.
 
 ### Interrupted During Handoff
 
-1. Check `aidlc/sprints/{sprint}/status.md` for progress, and the Unit Outcome
-   blocks in merged PRs or merge commits for units finished since the last sprint
-   close
+1. Check `aidlc/sprints/{sprint}/status.md` for progress, and the `## Outcome`
+   section of each unit file for units already finished
 2. Present roadmap with current status
 3. Ask which unit to work on next
 
