@@ -8,7 +8,7 @@ into bounded implementation units sized for sprint execution.
 ## When to Activate
 
 Activate when the user wants to plan, decompose, or break down a feature, project,
-or intent — or when they want to resume an existing AIDLC session.
+or intent — or when they want to resume an existing AIDLC session or close a sprint.
 
 ## Phase Transitions
 
@@ -21,12 +21,13 @@ INIT ──→ ASSESS ──→ QUESTIONING ──→ READY_CHECK ──→ TEAM
 
 ## State Detection
 
-Read `aidlc/elaboration-log.md` and look for the last `## Phase:` marker:
+Find the active sprint folder using the resume protocol, then read its
+`aidlc/sprints/{sprint}/elaboration-log.md` and look for the last `## Phase:` marker:
 
 | Marker | Phase | Next Action |
 |--------|-------|-------------|
-| No file exists | INIT | Create session, parse intent |
-| `## Phase: INIT` | INIT | Present understanding, move to ASSESS |
+| No open sprint | INIT | Parse intent, propose the sprint folder name |
+| `## Phase: INIT` | INIT | Understanding and folder name confirmed; move to ASSESS |
 | `## Phase: ASSESS` | ASSESS | Record depth confirmation, ask first question |
 | `## Phase: QUESTIONING (N)` | QUESTIONING | Read last answer, ask next or READY_CHECK |
 | `## Phase: READY_CHECK` | READY_CHECK | If ready → TEAM_TOPOLOGY. If more → QUESTIONING |
@@ -34,7 +35,7 @@ Read `aidlc/elaboration-log.md` and look for the last `## Phase:` marker:
 | `## Phase: DECOMPOSE` | DECOMPOSE | Generate units, then VALIDATE |
 | `## Phase: VALIDATE` | VALIDATE | Present validation, then HANDOFF |
 | `## Phase: HANDOFF` | HANDOFF | Present implementation instructions |
-| `## Phase: COMPLETE` | COMPLETE | Session finished |
+| `## Phase: COMPLETE` | COMPLETE | Planning finished; present the roadmap and ask which unit is next |
 
 ## Execution Mode
 
@@ -74,9 +75,12 @@ QUESTIONING, the classifier may switch to Spec mode and interrupt the session.
 
 ## Execution Rules
 
-1. **Always read state first.** Check for `aidlc/elaboration-log.md` and
-   `aidlc/status.md`. If either exists, follow the resume protocol before doing
-   anything else.
+1. **Always read state first.** Check `aidlc/sprints/` for sprint folders and
+   `aidlc/` for old layout files (`elaboration-log.md`, `status.md`, `plan.md` or
+   `units/` directly under it). If either exists,
+   follow the resume protocol before doing anything else. Tell every
+   subagent the active sprint folder (`aidlc/sprints/{sprint}/`), because their
+   instructions give paths with a `{sprint}` placeholder.
 
 2. **Reflect before responding.** Before sending any response, review it internally:
    Is this the clearest, most useful answer I can give? Is anything ambiguous or
@@ -149,15 +153,29 @@ Wait for the user's choice before proceeding.
 
 ## INIT Phase
 
-**Entry:** No `aidlc/elaboration-log.md` exists, or user starts a new session.
+**Entry:** No open sprint exists, or user starts a new session.
 
-**Exit:** User confirms or corrects understanding.
+**Exit:** User confirms or corrects understanding and the sprint folder name.
 
 **Actions:**
 
-1. Parse your intent and write my understanding to the elaboration log
-2. Create the session files (`aidlc/elaboration-log.md`, `aidlc/status.md`, `aidlc/units/`)
-3. Present my understanding and ask you to confirm before moving on
+1. Parse your intent and draft my understanding
+2. Propose a sprint folder name: a short kebab-case `{sprint}` drawn from the intent
+   (e.g., `guest-checkout`). If `aidlc/sprints/{sprint}/` already exists, it belongs
+   to another mob elaboration session, so say so and propose the next free numeric
+   suffix (`guest-checkout-2`) or invite another name. Check a name the user gives the
+   same way; a free name the user gives counts as confirmed.
+3. Present my understanding and the proposed folder name, and ask you to confirm both
+4. Once the user confirms the name, create the session files in it
+   (`aidlc/sprints/{sprint}/elaboration-log.md`, `aidlc/sprints/{sprint}/status.md`,
+   `aidlc/sprints/{sprint}/units/`) and write my understanding to the elaboration log.
+   Creating files only after confirmation keeps a rejected name from leaving a folder behind.
+5. If the user corrects the name during INIT after the files exist, check the new name
+   is free, then rename the whole sprint folder (`git mv` if tracked, otherwise `mv`)
+   and continue in it
+6. Write into an existing sprint folder only when the user asks to reuse it and
+   confirms after you name what it holds, because it holds another mob elaboration
+   session's log and units
 
 Use the elaboration-log and status templates when creating session files.
 
@@ -184,6 +202,10 @@ Use the elaboration-log and status templates when creating session files.
 
 **Your intent:** {quoted intent}
 
+**Proposed sprint folder:** `aidlc/sprints/{sprint}/`
+
+{Only if the first choice was taken:} `aidlc/sprints/{first-choice}/` already exists.
+
 ### My Understanding
 
 {2-3 paragraph interpretation covering scope, users, and key concerns}
@@ -193,8 +215,8 @@ Use the elaboration-log and status templates when creating session files.
 {Brief note on ambiguities that will be clarified through questioning}
 
 ---
-> Does this capture what you have in mind, or would you like to correct anything
-> before we assess complexity?
+> Does this capture what you have in mind, and should I create the sprint folder
+> with this name? Correct either one before we assess complexity.
 ```
 
 ---
@@ -371,15 +393,15 @@ Followed by the full topology profile block after all questions are answered.
 
 **Entry:** Topology profile recorded.
 
-**Exit:** All unit files and `aidlc/plan.md` generated.
+**Exit:** All unit files and `aidlc/sprints/{sprint}/plan.md` generated.
 
 **Actions — tell the user before starting:**
 
 1. Summarise the decomposition approach I plan to take
 2. Ask you to confirm before generating any files
-3. Generate unit files in `aidlc/units/` following the decomposer reference
-4. Write `aidlc/plan.md` following the plan-generator reference
-5. Update `aidlc/status.md`
+3. Generate unit files in `aidlc/sprints/{sprint}/units/` following the decomposer reference
+4. Write `aidlc/sprints/{sprint}/plan.md` following the plan-generator reference
+5. Update `aidlc/sprints/{sprint}/status.md`
 6. Present the generated units for your review before proceeding to validation
 
 **Before generating, present:**
@@ -395,8 +417,8 @@ Based on our session, here's my plan:
 
 **Steps I'll follow:**
 
-1. Generate unit files in `aidlc/units/`
-2. Write execution plan to `aidlc/plan.md`
+1. Generate unit files in `aidlc/sprints/{sprint}/units/`
+2. Write execution plan to `aidlc/sprints/{sprint}/plan.md`
 3. Present units for your review
 
 ---
@@ -429,7 +451,7 @@ Read the validator reference for all checks.
 
 **CRITICAL GATE:** Before presenting implementation instructions, verify:
 
-1. ALL unit files exist in `aidlc/units/`
+1. ALL unit files exist in `aidlc/sprints/{sprint}/units/`
 2. The VALIDATE phase completed successfully with no critical issues
 3. The user has explicitly reviewed and accepted the full set of units
 
@@ -457,12 +479,12 @@ Read the spec-handoff reference for the full sequence and coverage validation fo
 ```markdown
 ## 🚀 Implementation Roadmap
 
-All {N} units have been defined and validated. Full execution plan: `aidlc/plan.md`
+All {N} units have been defined and validated. Full execution plan: `aidlc/sprints/{sprint}/plan.md`
 
 | Order | Unit | File | Dependencies | Status |
 |-------|------|------|-------------|--------|
-| 1 | {name} | `aidlc/units/01-xxx.md` | None | ⬜ Not started |
-| 2 | {name} | `aidlc/units/02-xxx.md` | Unit 1 | ⬜ Not started |
+| 1 | {name} | `aidlc/sprints/{sprint}/units/01-xxx.md` | None | ⬜ Not started |
+| 2 | {name} | `aidlc/sprints/{sprint}/units/02-xxx.md` | Unit 1 | ⬜ Not started |
 
 ---
 > Would you like to create specification documents for your units?
@@ -482,9 +504,27 @@ All {N} units have been defined and validated. Full execution plan: `aidlc/plan.
 
 **Actions:**
 
-1. Update `aidlc/status.md` — set Current Phase to COMPLETE, Last Updated to now
+1. Update `aidlc/sprints/{sprint}/status.md` — set Current Phase to COMPLETE, Last Updated to now
 2. Present a brief session summary: total questions asked, units generated, specs created
-3. Confirm the session is finished
+3. Confirm the mob elaboration session is finished. Leave the `Closed` row empty: the sprint
+   stays open while its units are built, so later sessions can resume it
+
+---
+
+## Closing a Sprint
+
+A sprint is finished when its units are built, which is usually long after planning
+reaches COMPLETE. When the user says the sprint is finished or asks to close it:
+
+1. Close the sprint the user names, or the only open sprint (`aidlc/sprints/{sprint}/`
+   whose `status.md` has no date in the `Closed` row). Either one counts as the user's
+   confirmation, so name the folder in your reply without asking about it. Ask only when
+   it is unclear: if several sprints are open and the request names none, list them and
+   ask which one.
+2. Write today's date (YYYY-MM-DD) to the `Closed` row of its
+   `status.md` (add a `| Closed | |` row under Last Updated if it has none) and update
+   Last Updated.
+3. Tell the user the sprint is closed, so the resume protocol no longer offers it.
 
 ---
 
@@ -515,7 +555,7 @@ If the log is inconsistent, apply these recovery rules:
 |-----------|----------------|
 | Question without `**Answer:**` | Re-present the unanswered question |
 | `## Phase:` marker with no content after it | Ask user to confirm current phase |
-| DECOMPOSE phase but `aidlc/units/` is empty | Offer to regenerate all units |
+| DECOMPOSE phase but `aidlc/sprints/{sprint}/units/` is empty | Offer to regenerate all units |
 | HANDOFF phase but status.md shows no work started | Present roadmap with current status |
 | No `## Phase:` marker in log | Treat as corrupted — ask user where to resume |
 
@@ -529,11 +569,11 @@ Session resumed. Previous state: {detected}. User confirmed: {phase}.
 
 ## Gotchas
 
-- If `aidlc/elaboration-log.md` exists but has no `## Phase:` marker, treat as
+- If `aidlc/sprints/{sprint}/elaboration-log.md` exists but has no `## Phase:` marker, treat as
   corrupted and ask the user to confirm where to resume.
 - A question without an `**Answer:**` line means the user hasn't responded yet —
   re-present it.
-- DECOMPOSE with empty `aidlc/units/` means decomposition was interrupted — offer
+- DECOMPOSE with empty `aidlc/sprints/{sprint}/units/` means decomposition was interrupted — offer
   to regenerate.
 - Always raise recommendations as questions first. Let the user decide.
 - Circular dependencies between units mean they should be merged into one unit.

@@ -6,7 +6,9 @@ Use these terms consistently across all phases and output.
 |------|---------|---------------|
 | **mob elaboration** | The questioning technique | "Apply the mob elaboration technique" |
 | **sprint planning** | The context where the technique is applied | "During sprint planning, we use mob elaboration" |
-| **elaboration log** | The session artifact (`aidlc/elaboration-log.md`) | "Record the answer in the elaboration log" |
+| **elaboration log** | The session artifact (`aidlc/sprints/{sprint}/elaboration-log.md`) | "Record the answer in the elaboration log" |
+| **sprint folder** | `aidlc/sprints/{sprint}/` — one per mob elaboration session. `{sprint}` is a short kebab-case name set at INIT | "Write units into the sprint folder" |
+| **old layout** | Session files directly under `aidlc/` and spec directories without a sprint prefix, from before sprint folders | "Migrate the old layout" |
 | **mob elaboration session** | A complete run of the technique | "Resume the mob elaboration session" |
 | **spec elaboration** | Per-unit questioning before writing specs (HANDOFF phase) | "Run spec elaboration for Unit 02" |
 | **unit** | A bounded implementation chunk produced by decomposition | "Unit 01: Foundation" |
