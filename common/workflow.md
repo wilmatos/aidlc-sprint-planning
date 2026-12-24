@@ -161,6 +161,16 @@ Wait for the user's choice before proceeding.
 
 Use the elaboration-log and status templates when creating session files.
 
+**If the intent arrives with units already drafted, or appears to change or
+replace existing behavior,** compare each drafted unit (or each affected part of
+the intent, if none are drafted) against what is present on the repository's
+default branch before you present your understanding, so the plan covers only
+work that is still to do. Name
+anything already done, partly done, or built on a stale assumption (a renamed
+field, a check that was removed) under **My Understanding**, and ask in the
+closing prompt whether to retire or shrink each. Record the units affected and the
+evidence (file or commit) under `## Understanding`.
+
 **Log format:**
 
 ```markdown
