@@ -77,10 +77,10 @@ whether it can run in parallel with other units:
 | Wave | Unit | Assignee | Parallel With | Gate Before Starting |
 |------|------|----------|---------------|----------------------|
 | 1 | 01-foundation | {role} | — | Nothing — start here |
-| 2 | 02-user-auth | {role} | 03-data-pipeline | Unit 01 merged to main |
-| 2 | 03-data-pipeline | {role} | 02-user-auth | Unit 01 merged to main |
-| 3 | 04-profile | {role} | — | Unit 02 merged to main |
-| 4 | 05-integration | {role} | — | Units 02 + 03 merged to main |
+| 2 | 02-user-auth | {role} | 03-data-pipeline | Unit 01 merged to the default branch |
+| 2 | 03-data-pipeline | {role} | 02-user-auth | Unit 01 merged to the default branch |
+| 3 | 04-profile | {role} | — | Unit 02 merged to the default branch |
+| 4 | 05-integration | {role} | — | Units 02 + 03 merged to the default branch |
 ```
 
 "Wave" groups units that can be worked simultaneously. Units in the same wave
@@ -103,21 +103,21 @@ concurrent sprints from suggesting the same branch:
 List the exact merge sequence with the responsible party and any prerequisites:
 
 ```markdown
-**Merge 1: Unit 01 → main**
+**Merge 1: Unit 01 → the default branch**
 
 - Who merges: {role or "any team lead"}
 - Prerequisite: Unit 01 complete, all tests pass, code reviewed
-- Unblocks: Units 02 and 03 (both teams can branch from main after this)
+- Unblocks: Units 02 and 03 (both teams can branch from the default branch after this)
 - Notes: {any special instructions, e.g., "run DB migrations after merge"}
 
-**Merge 2a: Unit 02 → main** (parallel with Merge 2b)
+**Merge 2a: Unit 02 → the default branch** (parallel with Merge 2b)
 
 - Who merges: {role}
 - Prerequisite: Unit 01 merged, Unit 02 complete and reviewed
 - Unblocks: Unit 04
 - Notes: {e.g., "backend team merges independently of frontend"}
 
-**Merge 2b: Unit 03 → main** (parallel with Merge 2a)
+**Merge 2b: Unit 03 → the default branch** (parallel with Merge 2a)
 
 - Who merges: {role}
 - Prerequisite: Unit 01 merged, Unit 03 complete and reviewed
@@ -142,8 +142,8 @@ For each hotspot, note which units touch it and who should own conflict resoluti
 
 If an integration unit exists, describe the merge ceremony:
 
-1. Ensure all upstream branches are merged to main first
-2. Create the integration branch from main (not from any feature branch)
+1. Ensure all upstream branches are merged to the default branch first
+2. Create the integration branch from the default branch (not from any feature branch)
 3. Run the full test suite — mock replacements are the primary risk here
 4. The integration unit owner coordinates with both stream owners for conflict resolution
 5. After integration merge, tag the release candidate

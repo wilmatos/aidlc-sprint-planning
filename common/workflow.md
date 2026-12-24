@@ -10,8 +10,9 @@ into bounded implementation units sized for sprint execution.
 Activate when the user wants to plan, decompose, or break down a feature, project,
 or intent — or when they want to resume an existing AIDLC session or close a sprint.
 
-When the user says a unit is done, follow the unit-completion reference instead of
-this workflow.
+When the user says a unit is done or ready to merge or asks to review lessons, or
+the unit's hand-over, issue or unit file says to run unit-completion, follow the unit-completion
+reference instead of this workflow.
 
 ## Phase Transitions
 
@@ -78,7 +79,7 @@ QUESTIONING, the classifier may switch to Spec mode and interrupt the session.
 
 ## Execution Rules
 
-1. **Always read state first.** Unless the user says a unit is done (see When to
+1. **Always read state first.** Unless unit-completion applies (see When to
    Activate), check `aidlc/sprints/` for sprint folders and `aidlc/` for old
    layout files (`elaboration-log.md`, `status.md`, `plan.md` or `units/` directly
    under it). If either exists, follow the resume protocol before doing anything
@@ -524,9 +525,9 @@ reaches COMPLETE. When the user says the sprint is finished or asks to close it:
 
 1. Name the sprint folder you will close (`aidlc/sprints/{sprint}/`) and ask the user to
    confirm it. If several sprints are open, list them and ask which one.
-2. Compare the sprint's `plan.md` with each unit's `## Outcome` section and present
-   the close summary, as When a Sprint Is Done in the unit-completion reference
-   describes.
+2. Do steps 1 to 3 of When a Sprint Is Done in the unit-completion reference:
+   compare the sprint's `plan.md` with each unit's `## Outcome` section, present the
+   comparison, and offer to review lesson candidates.
 3. After the user confirms, write today's date (YYYY-MM-DD) to the `Closed` row of its
    `status.md` (add a `| Closed | |` row under Last Updated if it has none) and update
    Last Updated.

@@ -15,7 +15,7 @@ metadata:
 
 # AIDLC Unit Completion
 
-You record what a unit or sprint actually shipped and what the user taught you
-while building it.
+You record what a unit or sprint actually shipped and what you learned while
+building it.
 
 Follow all instructions in the [unit completion reference](references/unit-completion.md).
