@@ -1,6 +1,8 @@
 # Unit: {Name}
 
-Before merging this unit, run unit-completion.
+Before building this unit, read `aidlc/lessons.md` and the lesson candidates in
+this sprint's unit files, as unit-completion describes. Before merging this unit,
+run unit-completion.
 
 **Description:** {What this unit does — one paragraph}
 

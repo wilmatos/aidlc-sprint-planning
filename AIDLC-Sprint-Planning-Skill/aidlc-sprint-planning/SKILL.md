@@ -32,7 +32,7 @@ Follow all instructions in the workflow reference:
 - [Plan generator](references/plan-generator.md) — execution plan generation
 - [Spec handoff](references/spec-handoff.md) — spec creation, per-unit elaboration, requirements coverage validation
 - [Requirements validation](references/requirements-validation.md) — validates requirements.md against unit definitions
-- [Unit completion](references/unit-completion.md) — records each unit's outcome in its unit file, compares the plan with what shipped at sprint close
+- [Unit completion](references/unit-completion.md) — records each unit's outcome and lesson candidates, reviews lessons, compares the plan with what shipped at sprint close
 
 ## Templates
 

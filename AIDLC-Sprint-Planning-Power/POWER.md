@@ -105,7 +105,9 @@ the assumption in the decomposition summary.
 ## Unit File Structure
 
 Each unit file must include:
-- The line "Before merging this unit, run unit-completion." directly under the title
+- The line "Before building this unit, read `aidlc/lessons.md` and the lesson candidates
+  in this sprint's unit files, as unit-completion describes. Before merging this unit,
+  run unit-completion." directly under the title
 - Description (one paragraph)
 - Bounded Context Rationale (why this is a separate unit)
 - User Stories (EARS notation)
@@ -338,7 +340,7 @@ the build pipeline (`scripts/copy-common.sh`), so they ship inside the installed
 - **spec-handoff** — Creating specs from units, per-unit elaboration, requirements coverage validation
 - **requirements-validation** — Validates requirements.md coverage against unit definitions
 - **resume-protocol** — Session state detection, resume presentation, recovery scenarios
-- **unit-completion** — Records each unit's outcome in its unit file and compares the plan with what shipped at sprint close
+- **unit-completion** — Records each unit's outcome and lesson candidates in its unit file, reviews candidates into `aidlc/lessons.md` with the user, and compares the plan with what shipped at sprint close
 
 ## Core Workflow
 

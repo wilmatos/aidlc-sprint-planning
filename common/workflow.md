@@ -83,7 +83,10 @@ QUESTIONING, the classifier may switch to Spec mode and interrupt the session.
    layout files (`elaboration-log.md`, `status.md`, `plan.md` or `units/` directly
    under it). If either exists, follow the resume protocol before doing anything
    else. Tell every subagent the active sprint folder (`aidlc/sprints/{sprint}/`),
-   because their instructions give paths with a `{sprint}` placeholder.
+   because their instructions give paths with a `{sprint}` placeholder. Read
+   lessons and lesson candidates as Reading Lessons in the unit-completion
+   reference describes, and offer the review it describes when merged units have
+   candidates with no review mark.
 
 2. **Reflect before responding.** Before sending any response, review it internally:
    Is this the clearest, most useful answer I can give? Is anything ambiguous or

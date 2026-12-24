@@ -14,4 +14,6 @@ Use these terms consistently across all phases and output.
 | **unit** | A bounded implementation chunk produced by decomposition | "Unit 01: Foundation" |
 | **bolt** | A sub-chunk of work within a unit | "Bolt 1: Database schema" |
 | **outcome** | The `## Outcome` section at the end of a unit file: what the unit shipped and how it differed from its definition, written on the unit's branch before it merges | "Record the outcome in Unit 02's file" |
+| **lesson candidate** | A correction, lasting rule or review comment recorded in a unit's outcome, followed or weighed for the rest of the sprint, and kept as a lesson only once the user confirms it | "Unit 01 recorded a lesson candidate" |
+| **lesson** | A lesson candidate the user confirmed, one line in `aidlc/lessons.md` at the `aidlc/` root, because lessons span sprints | "Read `aidlc/lessons.md` before planning" |
 | **AIDLC Sprint Planning** | The tool/product name | Title and headings only |
