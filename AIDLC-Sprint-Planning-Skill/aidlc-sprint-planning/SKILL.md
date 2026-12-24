@@ -8,7 +8,7 @@ description: >
   project, or system and you want to plan, decompose, elaborate, break down, scope,
   design, or architect it into well-defined implementation units. Supports resuming
   interrupted sessions.
-license: MIT
+license: Apache-2.0
 metadata:
   author: wilmatos
   version: "1.0"
