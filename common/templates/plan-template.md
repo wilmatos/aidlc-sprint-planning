@@ -23,7 +23,7 @@ mob elaboration session.}
 ### Unit {N}: {Name}
 
 **File:** `aidlc/sprints/{sprint}/units/NN-{name}.md`
-**Branch:** `feature/NN-{name}`
+**Branch:** `feature/{sprint}-NN-{name}`
 **Description:** {one sentence}
 **Key deliverables:**
 
@@ -79,7 +79,7 @@ Stream A ({team})           Stream B ({team})
 
 | Unit | Suggested Branch |
 |------|-----------------|
-| {N} — {name} | `feature/NN-{name}` |
+| {N} — {name} | `feature/{sprint}-NN-{name}` |
 
 ### Merge Sequence
 
