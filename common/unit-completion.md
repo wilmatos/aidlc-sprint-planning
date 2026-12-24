@@ -35,11 +35,10 @@ show the proposed change and ask before making it.
 
 Treat a session as an autonomous run only when its hand-over says no person will
 answer, as a conductor's or software factory's hand-over does. Any other session
-has a person who reads your reply, even when it runs scripted or non-interactively,
-so ask them. In an autonomous run, make only the changes the direction covers. Put
-each change you would otherwise propose under **Left open** in the outcome, or in
-your final report when there is no outcome to write it in (a sprint close, or a unit
-that already merged).
+has a person who reads your reply, so ask them. In an autonomous run, make only the
+changes the direction covers. Put each change you would otherwise propose under
+**Left open** in the outcome, or in your final report when there is no outcome to
+write it in (a sprint close, or a unit that already merged).
 
 Follow the repository's contribution workflow (its `CONTRIBUTING.md`, `AGENTS.md`
 and branch rules). Commit to the default branch only when the user says so and the

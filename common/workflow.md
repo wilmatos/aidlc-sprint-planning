@@ -101,10 +101,7 @@ QUESTIONING, the classifier may switch to Spec mode and interrupt the session.
 
 4. **Wait for confirmation at decision points.** Always present your plan and wait
    for explicit user confirmation before proceeding through a phase transition,
-   generating files, or making structural decisions. A session that runs
-   non-interactively still has a person who reads your reply and answers in the
-   next turn, unless its hand-over says it is an autonomous run, so ask and end
-   your turn as usual.
+   generating files, or making structural decisions.
 
 5. **One question per turn.** During QUESTIONING, ask exactly one question, then
    wait. Always wait for the answer before generating the next question.
@@ -526,13 +523,16 @@ All {N} units have been defined and validated. Full execution plan: `aidlc/sprin
 A sprint is finished when its units are built, which is usually long after planning
 reaches COMPLETE. When the user says the sprint is finished or asks to close it:
 
-1. Name the sprint folder you will close (`aidlc/sprints/{sprint}/`) and ask the user to
-   confirm it. If several sprints are open, list them and ask which one.
+1. Close the sprint the user names, or the only open sprint (`aidlc/sprints/{sprint}/`
+   whose `status.md` has no date in the `Closed` row). Either one counts as the user's
+   confirmation, so name the folder in your reply without asking about it. Ask only when
+   it is unclear: if several sprints are open and the request names none, list them and
+   ask which one.
 2. Do steps 1 to 3 of When a Sprint Is Done in the unit-completion reference:
    compare the sprint's `plan.md` with each unit's `## Outcome` section, present the
    comparison, and offer to review lesson candidates.
-3. After the user confirms, write today's date (YYYY-MM-DD) to the `Closed` row of its
-   `status.md` (add a `| Closed | |` row under Last Updated if it has none) and update
+3. Once the user has answered any lesson-review offer, write today's date
+   (YYYY-MM-DD) to the `Closed` row of its `status.md` (add a `| Closed | |` row under Last Updated if it has none) and update
    Last Updated.
 4. Commit the close as the end of When a Sprint Is Done describes, then tell the
    user the sprint is closed, so the resume protocol no longer offers it.
