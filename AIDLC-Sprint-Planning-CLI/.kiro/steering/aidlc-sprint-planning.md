@@ -16,8 +16,9 @@ CLI-specific behaviour only.
 
 ## Unit and Sprint Completion
 
-When the user says a unit is done, follow `.kiro/steering/aidlc-unit-completion.md`
-instead of the planning workflow. Close a sprint with the workflow's Closing a Sprint
+When the user says a unit is done or ready to merge, or the unit's hand-over,
+issue or unit file says to run unit-completion, follow
+`.kiro/steering/aidlc-unit-completion.md` instead of the planning workflow. Close a sprint with the workflow's Closing a Sprint
 steps.
 
 ## Terminal Output Rules

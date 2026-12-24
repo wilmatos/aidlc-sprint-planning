@@ -13,5 +13,6 @@ Use these terms consistently across all phases and output.
 | **spec elaboration** | Per-unit questioning before writing specs (HANDOFF phase) | "Run spec elaboration for Unit 02" |
 | **unit** | A bounded implementation chunk produced by decomposition | "Unit 01: Foundation" |
 | **bolt** | A sub-chunk of work within a unit | "Bolt 1: Database schema" |
+| **hand-over** | The message or issue that tells a build session which unit to build and which skills to use; it can come from a person, a conductor or a software factory | "The hand-over names unit-completion" |
 | **outcome** | The `## Outcome` section at the end of a unit file: what the unit shipped and how it differed from its definition, written on the unit's branch before it merges | "Record the outcome in Unit 02's file" |
 | **AIDLC Sprint Planning** | The tool/product name | Title and headings only |

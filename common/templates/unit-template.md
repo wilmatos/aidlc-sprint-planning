@@ -1,6 +1,7 @@
 # Unit: {Name}
 
-Before merging this unit, run unit-completion.
+Before merging this unit, run unit-completion, so its outcome reaches the sprint
+plan.
 
 **Description:** {What this unit does — one paragraph}
 

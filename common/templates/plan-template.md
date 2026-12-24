@@ -67,7 +67,7 @@ Stream A ({team})           Stream B ({team})
 | Wave | Unit | Assignee | Parallel With | Gate Before Starting |
 |------|------|----------|---------------|----------------------|
 | 1 | {unit} | {role} | — | Nothing — start here |
-| 2 | {unit} | {role} | {unit} | Unit {N} merged to main |
+| 2 | {unit} | {role} | {unit} | Unit {N} merged to the default branch |
 
 *Units in the same wave have no mutual dependencies and can be worked simultaneously.*
 
@@ -85,7 +85,7 @@ Stream A ({team})           Stream B ({team})
 
 {Repeat for each merge}
 
-**Merge {N}: Unit {NN} → main**
+**Merge {N}: Unit {NN} → the default branch**
 
 - Who merges: {role}
 - Prerequisite: {what must be true before this merge}

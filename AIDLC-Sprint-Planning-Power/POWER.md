@@ -105,7 +105,8 @@ the assumption in the decomposition summary.
 ## Unit File Structure
 
 Each unit file must include:
-- The line "Before merging this unit, run unit-completion." directly under the title
+- The line "Before merging this unit, run unit-completion, so its outcome reaches
+  the sprint plan." directly under the title
 - Description (one paragraph)
 - Bounded Context Rationale (why this is a separate unit)
 - User Stories (EARS notation)
@@ -347,8 +348,9 @@ per-phase instructions. The sections below cover Power-specific behaviour only.
 
 ### Session State on Activation
 
-If the user says a unit is done, read the unit-completion steering file and
-follow it. Otherwise, before doing anything else on activation, check for sprint
+If the user says a unit is done or ready to merge, or the unit's hand-over, issue
+or unit file says to run unit-completion, read the unit-completion steering file
+and follow it. Otherwise, before doing anything else on activation, check for sprint
 folders under `aidlc/sprints/` and for old layout files (`elaboration-log.md`,
 `status.md`, `plan.md` or `units/` directly under `aidlc/`) in the current
 workspace. If either exists, read the resume-protocol steering file and follow
