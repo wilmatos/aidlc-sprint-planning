@@ -22,8 +22,8 @@ mob elaboration session.}
 
 ### Unit {N}: {Name}
 
-**File:** `aidlc/units/NN-{name}.md`
-**Branch:** `feature/NN-{name}`
+**File:** `aidlc/sprints/{sprint}/units/NN-{name}.md`
+**Branch:** `feature/{sprint}-NN-{name}`
 **Description:** {one sentence}
 **Key deliverables:**
 
@@ -67,7 +67,7 @@ Stream A ({team})           Stream B ({team})
 | Wave | Unit | Assignee | Parallel With | Gate Before Starting |
 |------|------|----------|---------------|----------------------|
 | 1 | {unit} | {role} | — | Nothing — start here |
-| 2 | {unit} | {role} | {unit} | Unit {N} merged to main |
+| 2 | {unit} | {role} | {unit} | Unit {N} merged to the default branch |
 
 *Units in the same wave have no mutual dependencies and can be worked simultaneously.*
 
@@ -79,13 +79,13 @@ Stream A ({team})           Stream B ({team})
 
 | Unit | Suggested Branch |
 |------|-----------------|
-| {N} — {name} | `feature/NN-{name}` |
+| {N} — {name} | `feature/{sprint}-NN-{name}` |
 
 ### Merge Sequence
 
 {Repeat for each merge}
 
-**Merge {N}: Unit {NN} → main**
+**Merge {N}: Unit {NN} → the default branch**
 
 - Who merges: {role}
 - Prerequisite: {what must be true before this merge}
@@ -111,15 +111,15 @@ Stream A ({team})           Stream B ({team})
 
 ## Definition of Done
 
-Applies to every unit before it can be merged to main:
+Applies to every unit before it can be merged to the default branch:
 
 - [ ] All user stories from the unit file are implemented
 - [ ] All NFRs from the unit file are met (with evidence)
 - [ ] Unit tests written and passing
 - [ ] Code reviewed by at least one other developer
 - [ ] No regressions in dependent units
-- [ ] Branch rebased on latest main before merge
+- [ ] Branch rebased on the latest default branch before merge
 - [ ] Demo checkpoint verified
-- [ ] `aidlc/status.md` updated to reflect unit completion
+- [ ] Outcome recorded in the unit file — before merging this unit, run unit-completion
 
 {Add unit-specific items here if needed}

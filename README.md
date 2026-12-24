@@ -28,6 +28,10 @@ All three implement the same state machine and elaboration logic — they differ
 
 State machine: `INIT → ASSESS → QUESTIONING → READY_CHECK → TEAM_TOPOLOGY → DECOMPOSE → VALIDATE → HANDOFF → COMPLETE`
 
+### After planning: unit and sprint completion
+
+Units are usually built in other sessions that never load the planning workflow. Every unit file carries the line "Before merging this unit, run unit-completion, so its outcome reaches the sprint plan.", and the Definition of Done in the sprint's `aidlc/sprints/{sprint}/plan.md` points to it too. That routine writes an `## Outcome` section (status, what shipped, the PR if any, drift from the unit definition) at the end of the unit file and commits it on the unit's own branch before the merge, so the record merges with the unit, survives a squash and can be read offline. Where the unit has a PR it can edit, it copies the outcome into the PR description. At sprint end it compares `plan.md` with each unit's outcome and closes the sprint folder, so the next sprint gets a new folder. It changes only what whoever directed the work covers: a request to close the sprint covers committing the close on the branch the user names, or else on a new `sprint-close/{sprint}` branch, and it asks before pushing, opening a PR or anything else.
+
 ---
 
 ## AIDLC-Sprint-Planning-Power
@@ -52,11 +56,12 @@ AIDLC-Sprint-Planning-Power/
     ├── resume-protocol.md          # Session state detection and recovery
     ├── spec-handoff.md             # Spec creation from units, per-unit elaboration
     ├── team-topology.md            # Team structure and decomposition strategy
+    ├── unit-completion.md          # Unit outcomes, sprint-close summary
     ├── unit-format.md              # EARS notation, unit file template, scaling rules
     ├── validator.md                # Cross-validation checks for unit files
-    ├── template-elaboration-log-template.md  # Starting template for aidlc/elaboration-log.md
-    ├── template-plan-template.md             # Starting template for aidlc/plan.md
-    ├── template-status-template.md           # Starting template for aidlc/status.md
+    ├── template-elaboration-log-template.md  # Starting template for aidlc/sprints/{sprint}/elaboration-log.md
+    ├── template-plan-template.md             # Starting template for aidlc/sprints/{sprint}/plan.md
+    ├── template-status-template.md           # Starting template for aidlc/sprints/{sprint}/status.md
     └── template-unit-template.md             # Template for individual unit files
 ```
 
@@ -89,12 +94,16 @@ A generic Skill — client-agnostic, no file copying to client-specific folders.
 
 ```
 AIDLC-Sprint-Planning-Skill/
+├── aidlc-unit-completion/
+│   ├── SKILL.md                        # Runs when a unit or sprint is done
+│   └── references/
+│       └── unit-completion.md          # Unit outcomes, sprint-close summary
 └── aidlc-sprint-planning/
     ├── SKILL.md                        # Agent instructions and phase reference
     ├── assets/
-    │   ├── elaboration-log-template.md # Starting template for aidlc/elaboration-log.md
-    │   ├── plan-template.md            # Starting template for aidlc/plan.md
-    │   ├── status-template.md          # Starting template for aidlc/status.md
+    │   ├── elaboration-log-template.md # Starting template for aidlc/sprints/{sprint}/elaboration-log.md
+    │   ├── plan-template.md            # Starting template for aidlc/sprints/{sprint}/plan.md
+    │   ├── status-template.md          # Starting template for aidlc/sprints/{sprint}/status.md
     │   └── unit-template.md            # Template for individual unit files
     └── references/
         ├── workflow.md             # Execution rules, phase quick reference, per-phase instructions
@@ -104,13 +113,14 @@ AIDLC-Sprint-Planning-Skill/
         ├── resume-protocol.md          # Session state detection and recovery
         ├── spec-handoff.md             # Spec creation from units, per-unit elaboration
         ├── team-topology.md            # Team structure and decomposition strategy
+        ├── unit-completion.md          # Unit outcomes, sprint-close summary
         ├── unit-format.md              # EARS notation, unit file template, scaling rules
         └── validator.md                # Cross-validation checks for unit files
 ```
 
 ### Installation
 
-Copy the `AIDLC-Sprint-Planning-Skill/aidlc-sprint-planning/` directory into your skills folder and activate it from your agent host.
+Copy the `AIDLC-Sprint-Planning-Skill/aidlc-sprint-planning/` and `AIDLC-Sprint-Planning-Skill/aidlc-unit-completion/` directories into your skills folder and activate them from your agent host.
 
 ---
 
@@ -144,12 +154,13 @@ AIDLC-Sprint-Planning-CLI/
     │   ├── aidlc-spec-handoff.md               # Spec creation and handoff (inclusion: manual)
     │   ├── aidlc-team-topology.md              # Team topology (inclusion: manual)
     │   ├── aidlc-terminal-format.md            # Terminal output formatting (inclusion: manual)
+    │   ├── aidlc-unit-completion.md            # Unit outcomes, sprint close (inclusion: manual)
     │   ├── aidlc-unit-format.md                # EARS notation and unit template (inclusion: manual)
     │   └── aidlc-validator.md                  # Cross-validation checks (inclusion: manual)
     └── templates/
-        ├── elaboration-log-template.md         # Starting template for aidlc/elaboration-log.md
-        ├── plan-template.md                    # Starting template for aidlc/plan.md
-        ├── status-template.md                  # Starting template for aidlc/status.md
+        ├── elaboration-log-template.md         # Starting template for aidlc/sprints/{sprint}/elaboration-log.md
+        ├── plan-template.md                    # Starting template for aidlc/sprints/{sprint}/plan.md
+        ├── status-template.md                  # Starting template for aidlc/sprints/{sprint}/status.md
         └── unit-template.md                    # Template for individual unit files
 ```
 
@@ -192,6 +203,7 @@ Then run `kiro-cli chat` in that project directory.
 │   ├── resume-protocol.md
 │   ├── spec-handoff.md
 │   ├── team-topology.md
+│   ├── unit-completion.md
 │   ├── unit-format.md
 │   ├── validator.md
 │   └── templates/
@@ -201,7 +213,7 @@ Then run `kiro-cli chat` in that project directory.
 │       └── unit-template.md
 │
 ├── AIDLC-Sprint-Planning-Power/       # Kiro IDE power implementation
-├── AIDLC-Sprint-Planning-Skill/       # Generic skill implementation
+├── AIDLC-Sprint-Planning-Skill/       # Generic skill implementations (planning, unit completion)
 ├── AIDLC-Sprint-Planning-CLI/         # Kiro CLI implementation
 │
 ├── scripts/
