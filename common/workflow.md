@@ -516,9 +516,12 @@ All {N} units have been defined and validated. Full execution plan: `aidlc/sprin
 A sprint is finished when its units are built, which is usually long after planning
 reaches COMPLETE. When the user says the sprint is finished or asks to close it:
 
-1. Name the sprint folder you will close (`aidlc/sprints/{sprint}/`) and ask the user to
-   confirm it. If several sprints are open, list them and ask which one.
-2. After the user confirms, write today's date (YYYY-MM-DD) to the `Closed` row of its
+1. Close the sprint the user names, or the only open sprint (`aidlc/sprints/{sprint}/`
+   whose `status.md` has no date in the `Closed` row). Either one counts as the user's
+   confirmation, so name the folder in your reply without asking about it. Ask only when
+   it is unclear: if several sprints are open and the request names none, list them and
+   ask which one.
+2. Write today's date (YYYY-MM-DD) to the `Closed` row of its
    `status.md` (add a `| Closed | |` row under Last Updated if it has none) and update
    Last Updated.
 3. Tell the user the sprint is closed, so the resume protocol no longer offers it.
