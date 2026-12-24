@@ -171,9 +171,9 @@ Validation complete. How would you like to proceed?
 === Structure Review ===
 
 Findings:
-  - {WILL BREAK / WORTH FIXING / SUGGESTION} Unit {NN}: {what breaks}
+  - {BLOCKING / WORTH FIXING / SUGGESTION} Unit {NN}: {what breaks}
     Evidence: {file:line, code path, or log Q{N}}
     Smallest change: {what to change}
 
-Verdict: {Nothing will break / Findings that will break - review before handoff}
+Verdict: {No blocking findings / Blocking findings require a decision before handoff}
 ```
