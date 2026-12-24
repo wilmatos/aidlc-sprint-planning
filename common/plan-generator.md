@@ -1,21 +1,21 @@
 # Plan Generator
 
-Instructions for generating `aidlc/plan.md` after all unit files have been written.
+Instructions for generating `aidlc/sprints/{sprint}/plan.md` after all unit files have been written.
 
 ## When to Run
 
-After all unit files exist in `aidlc/units/` and before transitioning to VALIDATE.
+After all unit files exist in `aidlc/sprints/{sprint}/units/` and before transitioning to VALIDATE.
 The plan is generated as the final step of the DECOMPOSE phase.
 
 ## Input
 
-- All unit files from `aidlc/units/`
-- `aidlc/elaboration-log.md` (for the Team Topology profile and key decisions)
-- `aidlc/status.md`
+- All unit files from `aidlc/sprints/{sprint}/units/`
+- `aidlc/sprints/{sprint}/elaboration-log.md` (for the Team Topology profile and key decisions)
+- `aidlc/sprints/{sprint}/status.md`
 
 ## Output
 
-Write `aidlc/plan.md` — a single document that serves as the team's execution guide.
+Write `aidlc/sprints/{sprint}/plan.md` — a single document that serves as the team's execution guide.
 
 ## Document Structure
 
@@ -32,8 +32,8 @@ For each unit, a concise summary block:
 ```markdown
 #### Unit {N}: {Name}
 
-**File:** `aidlc/units/NN-name.md`
-**Branch:** `feature/NN-name` (suggested)
+**File:** `aidlc/sprints/{sprint}/units/NN-name.md`
+**Branch:** `feature/{sprint}-NN-name` (suggested)
 **Description:** {one sentence from the unit's Description field}
 **Key deliverables:** {2-4 bullet points — what is tangibly done when this unit is complete}
 **Dependencies:** {unit numbers and names, or "None — can start immediately"}
@@ -77,10 +77,10 @@ whether it can run in parallel with other units:
 | Wave | Unit | Assignee | Parallel With | Gate Before Starting |
 |------|------|----------|---------------|----------------------|
 | 1 | 01-foundation | {role} | — | Nothing — start here |
-| 2 | 02-user-auth | {role} | 03-data-pipeline | Unit 01 merged to main |
-| 2 | 03-data-pipeline | {role} | 02-user-auth | Unit 01 merged to main |
-| 3 | 04-profile | {role} | — | Unit 02 merged to main |
-| 4 | 05-integration | {role} | — | Units 02 + 03 merged to main |
+| 2 | 02-user-auth | {role} | 03-data-pipeline | Unit 01 merged to the default branch |
+| 2 | 03-data-pipeline | {role} | 02-user-auth | Unit 01 merged to the default branch |
+| 3 | 04-profile | {role} | — | Unit 02 merged to the default branch |
+| 4 | 05-integration | {role} | — | Units 02 + 03 merged to the default branch |
 ```
 
 "Wave" groups units that can be worked simultaneously. Units in the same wave
@@ -90,32 +90,34 @@ have no mutual dependencies.
 
 #### Branch Naming
 
-Suggest a branch name for each unit:
+Suggest a branch name for each unit, prefixed with the sprint name as spec
+directories are. Unit numbers restart at 01 in every sprint, so the prefix keeps
+concurrent sprints from suggesting the same branch:
 
-- `feature/01-foundation`
-- `feature/02-user-auth`
-- For parallel streams: `feature/03a-backend-core`, `feature/03b-frontend-core`
+- `feature/{sprint}-01-foundation`
+- `feature/{sprint}-02-user-auth`
+- For parallel streams: `feature/{sprint}-03a-backend-core`, `feature/{sprint}-03b-frontend-core`
 
 #### Merge Order
 
 List the exact merge sequence with the responsible party and any prerequisites:
 
 ```markdown
-**Merge 1: Unit 01 → main**
+**Merge 1: Unit 01 → the default branch**
 
 - Who merges: {role or "any team lead"}
 - Prerequisite: Unit 01 complete, all tests pass, code reviewed
-- Unblocks: Units 02 and 03 (both teams can branch from main after this)
+- Unblocks: Units 02 and 03 (both teams can branch from the default branch after this)
 - Notes: {any special instructions, e.g., "run DB migrations after merge"}
 
-**Merge 2a: Unit 02 → main** (parallel with Merge 2b)
+**Merge 2a: Unit 02 → the default branch** (parallel with Merge 2b)
 
 - Who merges: {role}
 - Prerequisite: Unit 01 merged, Unit 02 complete and reviewed
 - Unblocks: Unit 04
 - Notes: {e.g., "backend team merges independently of frontend"}
 
-**Merge 2b: Unit 03 → main** (parallel with Merge 2a)
+**Merge 2b: Unit 03 → the default branch** (parallel with Merge 2a)
 
 - Who merges: {role}
 - Prerequisite: Unit 01 merged, Unit 03 complete and reviewed
@@ -140,8 +142,8 @@ For each hotspot, note which units touch it and who should own conflict resoluti
 
 If an integration unit exists, describe the merge ceremony:
 
-1. Ensure all upstream branches are merged to main first
-2. Create the integration branch from main (not from any feature branch)
+1. Ensure all upstream branches are merged to the default branch first
+2. Create the integration branch from the default branch (not from any feature branch)
 3. Run the full test suite — mock replacements are the primary risk here
 4. The integration unit owner coordinates with both stream owners for conflict resolution
 5. After integration merge, tag the release candidate
@@ -171,9 +173,9 @@ A checklist that applies to every unit before it can be merged:
 - [ ] Unit tests written and passing
 - [ ] Code reviewed by at least one other developer
 - [ ] No regressions in dependent units (run integration tests if available)
-- [ ] Branch rebased on latest main before merge
+- [ ] Branch rebased on the latest default branch before merge
 - [ ] Demo checkpoint verified (something runnable/showable)
-- [ ] `aidlc/status.md` updated to reflect unit completion
+- [ ] Outcome recorded in the unit file — before merging this unit, run unit-completion
 ```
 
 Add unit-specific additions where relevant (e.g., "contract validated against
@@ -193,10 +195,10 @@ both backend and frontend implementations" for Strategy B integration units).
 
 ## After Writing
 
-Update `aidlc/status.md` to note that `plan.md` has been generated.
-Append a note to `aidlc/elaboration-log.md`:
+Update `aidlc/sprints/{sprint}/status.md` to note that `plan.md` has been generated.
+Append a note to `aidlc/sprints/{sprint}/elaboration-log.md`:
 
 ```markdown
 ## Plan Generated
 
-`aidlc/plan.md` written. {N} units, {N} merge sequences, strategy {X}.
+`aidlc/sprints/{sprint}/plan.md` written. {N} units, {N} merge sequences, strategy {X}.
