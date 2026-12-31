@@ -111,7 +111,7 @@ Each unit file must include:
 - NFRs (with measurable targets)
 - Risks (with mitigation strategies)
 - Dependencies (other units by number and name, or "None")
-- Suggested Bolts (logical sub-chunks of implementation work within the unit)
+- Suggested steps (logical sub-chunks of implementation work within the unit)
 - Implementation Reference section (included in every unit file but only relevant during HANDOFF — ignore during decomposition)
 
 ## Plan Generation

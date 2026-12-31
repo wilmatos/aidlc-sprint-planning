@@ -55,11 +55,11 @@ bounded context with its own data ownership, change frequency, or scaling needs}
 
 **Dependencies:** {Other units by number and name, or "None (foundational unit)"}
 
-**Suggested Bolts:**
-- Bolt 1: {Scope — a logical chunk of implementation work within this unit}
+**Suggested steps:**
+- Step 1: {Scope — a logical chunk of implementation work within this unit}
 
-> A "Bolt" is a logical sub-chunk of work within the unit — a grouping of related
-> tasks that can be reviewed or merged independently. Bolts are not separate units;
+> A step is a logical sub-chunk of work within the unit — a grouping of related
+> tasks that can be reviewed or merged independently. Steps are not separate units;
 > they are implementation checkpoints within one unit. Use them to break large units
 > into reviewable increments without splitting the bounded context.
 
@@ -91,10 +91,10 @@ When ready to implement this unit, create three implementation documents:
    - Include a checkpoint after each logical group of tasks
 ```
 
-## Bolts
+## Steps
 
-A "Bolt" is a logical sub-chunk of implementation work within a unit — a grouping
-of related tasks that can be reviewed or merged independently. Bolts are not separate
+A step is a logical sub-chunk of implementation work within a unit — a grouping
+of related tasks that can be reviewed or merged independently. Steps are not separate
 units; they are checkpoints within one bounded context. Use them to break large units
 into reviewable increments.
 
@@ -105,21 +105,21 @@ into reviewable increments.
 - 2-3 user stories (happy path only)
 - Brief NFRs (1-2 lines)
 - Key risks listed without detailed mitigations
-- 1-2 suggested bolts
+- 1-2 suggested steps
 
 ### Standard Units
 
 - 4-8 user stories (happy path + key error cases)
 - NFRs with measurable targets
 - Risks with mitigation strategies
-- 2-4 suggested bolts
+- 2-4 suggested steps
 
 ### Comprehensive Units
 
 - Full user stories (happy path + edge cases + error handling)
 - Detailed NFR targets with measurement methods
 - Risk register with likelihood/impact/mitigation
-- 3-6 suggested bolts with clear scope boundaries
+- 3-6 suggested steps with clear scope boundaries
 
 ## Decomposition Principles
 
